@@ -1,0 +1,63 @@
+{
+  "name": "trn-staking-toolbox",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/trn-staking-toolbox/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "node",
+        "compiler": "tsc",
+        "outputPath": "dist/apps/trn-staking-toolbox",
+        "main": "apps/trn-staking-toolbox/src/main.ts",
+        "tsConfig": "apps/trn-staking-toolbox/tsconfig.app.json",
+        "isolatedConfig": true,
+        "webpackConfig": "apps/trn-staking-toolbox/webpack.config.js"
+      },
+      "configurations": {
+        "development": {},
+        "production": {}
+      }
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "trn-staking-toolbox:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "trn-staking-toolbox:build:development"
+        },
+        "production": {
+          "buildTarget": "trn-staking-toolbox:build:production"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/trn-staking-toolbox/**/*.ts"]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/trn-staking-toolbox/jest.config.ts",
+        "passWithNoTests": true
+      },
+      "configurations": {
+        "ci": {
+          "ci": true,
+          "codeCoverage": true
+        }
+      }
+    }
+  },
+  "tags": []
+}

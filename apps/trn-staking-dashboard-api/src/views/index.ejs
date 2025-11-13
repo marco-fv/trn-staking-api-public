@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Breakdown</title>
+
+    <!-- CSS (load bootstrap from a CDN) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        padding-top: 50px;
+      }
+      table,
+      th,
+      td {
+        border: 0.1em solid black;
+        padding: 1em;
+      }
+      #display > div {
+        margin: 1em 0;
+        display: flex;
+        flex-direction: row;
+      }
+    </style>
+  </head>
+  <body class="container">
+    <header>
+      <div class="form">
+        <form>
+          <input type="text" name="address" placeholder="Wallet Address" value="<%= (typeof address !== 'undefined') ? address : '' %>"/>
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </header>
+    <hr />
+    <% if (typeof errorMessage !== 'undefined') {%>
+    <div>
+
+      <p><%= errorMessage %></p>
+
+    </div>
+    <% } else { %>
+    <main>
+      <div class="display">
+        <div class="account">
+          <h1>Account</h1>
+          <%= (typeof address !== 'undefined') ? address : '' %>
+        </div>
+
+        <div class="current-circle">
+          <h1>Current Cycle</h1>
+          <p>Start Era: <%= rewardCircle.startEraIndex %></p>
+          <p>Start Block: <%= rewardCircle.startBlock %></p>
+          <p>Latest Finished Era: <%= era.eraIndex %></p>
+        </div>
+        <hr />
+        <div class="balance-change">
+          <h1>Balance change history</h1>
+          <table>
+            <thead>
+              <tr>
+                <th>changes at block</th>
+                <th>balance</th>
+                <th>start block</th>
+                <th>end block</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% balanceHistory.forEach(b => { %>
+              <tr>
+                <td><%-b.blockNumber %></td>
+                <td><%-b.balance %></td>
+                <td><%-b.startBlock %></td>
+                <td><%-b.endBlock %></td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <hr />
+        <div class="effecive-balance">
+          <h1>Effecive calculation in each era</h1>
+          <table>
+            <thead>
+              <tr>
+                <th>balance</th>
+                <th>start block</th>
+                <th>end block</th>
+                <th>effective eras</th>
+                <th>effective blocks</th>
+                <th>rate</th>
+                <th>role type</th>
+                <th>reward</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% effectiveBalances.forEach(b => { %>
+              <tr>
+                <td><%-b.balance %></td>
+                <td><%-b.startBlock %></td>
+                <td><%-b.endBlock %></td>
+                <td><%-b.effectiveEras %></td>
+                <td><%-b.effectiveBlocks %></td>
+                <td><%-b.rate %></td>
+                <td><%-b.type %></td>
+                <td><%-b.reward %></td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <hr />
+        <div class="total-reward">
+          <h1>Bootstrap Reward</h1>
+          <p>User's bootstrap reward: <%= userTotalReward %>  </p>
+          <p>Shares: <%= userRewardShare %>% of  <%= totalReward %> Bootstrap Reward</p>
+        </div>
+        <hr />
+        <div class="user-workpoints">
+          <h1>User Workpoints</h1>
+          <table>
+            <thead>
+              <tr>
+                <th>Era Index</th>
+                <th>Role</th>
+                <th>Start block</th>
+                <th>End block</th>
+                <th>Payout</th>
+                <th>Nominated Validator</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% userWorkpoints.forEach(b => { %>
+              <tr>
+                <td><%-b.eraIndex %></td>
+                <td><%-b.role %></td>
+                <td><%-b.startBlock %></td>
+                <td><%-b.endBlock %></td>
+                <td><%-b.payout %></td>
+                <td><%-b.nominatedValidator %></td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table> 
+        </div>
+        <hr />
+        <div class="total-reward">
+          <h1>Workpoints</h1>
+          <p>User's Workpoints: <%= userTotalRewardPoints %>  </p>
+          <p>Shares: <%= userRewardPointsShare %>% of  <%= totalRewardPoints %> Workpoints</p>
+        </div>
+    </main>
+    <% } %>
+    <footer></footer>
+  </body>
+</html>

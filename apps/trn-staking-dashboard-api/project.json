@@ -1,0 +1,64 @@
+{
+  "name": "trn-staking-dashboard-api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/trn-staking-dashboard-api/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "node",
+        "compiler": "tsc",
+        "outputPath": "dist/apps/trn-staking-dashboard-api",
+        "assets": ["apps/trn-staking-dashboard-api/src/views"],
+        "main": "apps/trn-staking-dashboard-api/src/main.ts",
+        "tsConfig": "apps/trn-staking-dashboard-api/tsconfig.app.json",
+        "isolatedConfig": true,
+        "webpackConfig": "apps/trn-staking-dashboard-api/webpack.config.js"
+      },
+      "configurations": {
+        "development": {},
+        "production": {}
+      }
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "trn-staking-dashboard-api:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "trn-staking-dashboard-api:build:development"
+        },
+        "production": {
+          "buildTarget": "trn-staking-dashboard-api:build:production"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/trn-staking-dashboard-api/**/*.ts"]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/trn-staking-dashboard-api/jest.config.ts",
+        "passWithNoTests": true
+      },
+      "configurations": {
+        "ci": {
+          "ci": true,
+          "codeCoverage": true
+        }
+      }
+    }
+  },
+  "tags": []
+}

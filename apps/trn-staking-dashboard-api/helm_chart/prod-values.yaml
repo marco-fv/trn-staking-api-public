@@ -1,0 +1,38 @@
+namespace: vortex
+image:
+  repository: "ghcr.io/futureversecom/trn-staking-dashboard-api"
+  pullPolicy: Always
+  tag: "98dfea0"
+  # "624d892"
+
+configMap:
+  name: trn-staking-dashboard-api
+  data:
+    NODE_ENV: production
+    PORT: "8080"
+    # CORS_ORIGIN: "https://staking.therootnetwork.com,https://staking-preprod.therootnetwork.com"
+    CORS_METHODS: "GET,POST,PUT,DELETE,PATCH,OPTIONS"
+    VORTEX_BASE_URL: "http://trn-gecko-svc.trn-gecko.svc.cluster.local:8080"
+    STAKING_REWARD_INDEXER_GRAPHQL: "http://vortex-indexer.vortex.svc.cluster.local:4350/graphql"
+
+ingress:
+  enabled: true
+  className: "alb"
+  annotations:
+    alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:ap-southeast-2:225230550164:certificate/733a9b5a-643a-4db8-88c1-784650346ff2"
+    alb.ingress.kubernetes.io/group.name: vpn-only
+    # alb.ingress.kubernetes.io/group.name: "glb.root.endpoints"
+    alb.ingress.kubernetes.io/group.order: "1000"
+    alb.ingress.kubernetes.io/ip-address-type: "ipv4"
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80, "HTTPS": 443}]'
+    # alb.ingress.kubernetes.io/load-balancer-name: "vortex-au-dev-alb-endpoints"
+    alb.ingress.kubernetes.io/scheme: "internet-facing"
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/target-type: "ip"
+    external-dns.alpha.kubernetes.io/hostname: "vortex-api.au.prod.rootnet.app"
+  hosts:
+    - host: vortex-api.au.prod.rootnet.app
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
